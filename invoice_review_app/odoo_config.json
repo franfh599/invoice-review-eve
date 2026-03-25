@@ -1,0 +1,603 @@
+{
+    "environments": {
+        "staging": {
+            "url": "https://ev2-stag2.odoo.com",
+            "db": "electricvehicles-stag2-29375622",
+            "username": "contaev1@ev2cr.com",
+            "password": "contaev2practicante"
+        },
+        "production": {
+            "url": "https://electricvehicles.odoo.com",
+            "db": "electricvehicles-ev2-4097767",
+            "username": "contaev1@ev2cr.com",
+            "password": "contaev2practicante"
+        }
+    },
+    "classification_rules": [
+        {
+            "keywords": [
+                "arroz",
+                "camarón",
+                "camaron",
+                "comida",
+                "almuerzo",
+                "pollo",
+                "carne",
+                "leche",
+                "queso",
+                "huevo",
+                "fruta",
+                "verdura",
+                "burger",
+                "whopper",
+                "bk trio",
+                "bk trío",
+                "hamburguesa",
+                "pizza",
+                "sushi",
+                "tacos",
+                "taco",
+                "sandwich",
+                "ensalada",
+                "sopa",
+                "tortilla",
+                "frijoles",
+                "gallo pinto",
+                "casado",
+                "combo",
+                "munchkin",
+                "donut",
+                "dunkin",
+                "mcdonalds",
+                "desayuno",
+                "cena",
+                "nachos",
+                "burrito",
+                "empanada",
+                "wrap",
+                "nugget",
+                "alitas",
+                "tejano",
+                "[2349002011100] gallet salad bokitas pozuelo 3 00g",
+                "[2341000009900] gallet cremas limon 10u pozuel",
+                "[2449001000000] refr gas cola pepsi 600ml",
+                "[2449099000200] energ jet 600ml*"
+            ],
+            "account_code": "6.02.001.002",
+            "account_name": "Alimentación",
+            "account_id": 315
+        },
+        {
+            "keywords": [
+                "gaseosa",
+                "pepsi",
+                "coca",
+                "refresco",
+                "jugo",
+                "agua mineral",
+                "café",
+                "bebida",
+                "pepsi med",
+                "fanta",
+                "sprite",
+                "cerveza"
+            ],
+            "account_code": "6.02.001.002",
+            "account_name": "Alimentación",
+            "account_id": 315
+        },
+        {
+            "keywords": [
+                "papas",
+                "papa frita",
+                "snack",
+                "papas medianas",
+                "papas grandes"
+            ],
+            "account_code": "6.02.001.002",
+            "account_name": "Alimentación",
+            "account_id": 315
+        },
+        {
+            "keywords": [
+                "gasolina",
+                "diesel",
+                "combustible",
+                "plus 91",
+                "super",
+                "lubricante",
+                "aceite motor"
+            ],
+            "account_code": "6.02.001.004",
+            "account_name": "Combustibles Y Lubricantes",
+            "account_id": 317
+        },
+        {
+            "keywords": [
+                "polarizado",
+                "tinte",
+                "vidrio auto",
+                "llantas",
+                "frenos",
+                "alineamiento",
+                "balanceo",
+                "batería",
+                "bateria",
+                "repuesto",
+                "aceite transmisión",
+                "filtro",
+                "bujía",
+                "amortiguador",
+                "escape",
+                "pulido",
+                "carrocería",
+                "carroceria",
+                "pintura auto",
+                "enderezado",
+                "latonería",
+                "latoneria"
+            ],
+            "account_code": "6.05.001.018",
+            "account_name": "Rep. y Mantenimiento Vehículos",
+            "account_id": 332
+        },
+        {
+            "keywords": [
+                "papel",
+                "papelería",
+                "papeleria",
+                "tinta",
+                "impresora",
+                "toner",
+                "cartuchos"
+            ],
+            "account_code": "6.01.001.022",
+            "account_name": "Papeleria",
+            "account_id": 335
+        },
+        {
+            "keywords": [
+                "intereses corrientes",
+                "gestion-adm.activos",
+                "gps en cuota",
+                "amortización contrato",
+                "amortizacion contrato",
+                "leasing"
+            ],
+            "account_code": "6.04.001.010",
+            "account_name": "Intereses Sobre Prestamos",
+            "account_id": 664
+        },
+        {
+            "keywords": [
+                "limpieza",
+                "desinfectante",
+                "jabón",
+                "jabon",
+                "cloro",
+                "escoba",
+                "trapeador",
+                "detergente",
+                "desechable",
+                "[3532201060000] deterg polv multi limpieza for t 3 8500g",
+                "[2932002990000] sandalia kam lung sahara t40 u nisex"
+            ],
+            "account_code": "6.05.001.001",
+            "account_name": "Artículos Y Útiles De Limpieza",
+            "account_id": 613
+        },
+        {
+            "keywords": [
+                "alquiler local",
+                "renta local",
+                "arrendamiento local"
+            ],
+            "account_code": "6.05.001.003",
+            "account_name": "Alquiler Local",
+            "account_id": 319
+        },
+        {
+            "keywords": [
+                "internet",
+                "fibra óptica",
+                "fibra optica"
+            ],
+            "account_code": "6.05.001.009",
+            "account_name": "Internet",
+            "account_id": 324
+        },
+        {
+            "keywords": [
+                "teléfono",
+                "telefono",
+                "celular",
+                "línea telefónica",
+                "linea telefonica",
+                "kolbi",
+                "claro",
+                "liberty"
+            ],
+            "account_code": "6.05.001.010",
+            "account_name": "Teléfonos",
+            "account_id": 325
+        },
+        {
+            "keywords": [
+                "electricidad",
+                "energía eléctrica",
+                "energia electrica",
+                "ice electr",
+                "cnfl",
+                "coopelesca",
+                "energia",
+                "alumbrado publico",
+                "costo variable generacion",
+                "tributo bomberos"
+            ],
+            "account_code": "6.05.001.007",
+            "account_name": "Energía Eléctrica",
+            "account_id": 322
+        },
+        {
+            "keywords": [
+                "uniforme",
+                "camiseta",
+                "camisa trabajo",
+                "zapatos seguridad",
+                "botas"
+            ],
+            "account_code": "6.01.001.011",
+            "account_name": "Uniformes",
+            "account_id": 307
+        },
+        {
+            "keywords": [
+                "seguro",
+                "póliza",
+                "poliza",
+                "ins "
+            ],
+            "account_code": "6.05.001.014",
+            "account_name": "Seguros",
+            "account_id": 329
+        },
+        {
+            "keywords": [
+                "herramienta",
+                "destornillador",
+                "llave",
+                "taladro",
+                "sierra"
+            ],
+            "account_code": "6.05.001.020",
+            "account_name": "Herramientas Menores",
+            "account_id": 631
+        },
+        {
+            "keywords": [
+                "flete",
+                "transporte",
+                "envío",
+                "envio",
+                "acarreo",
+                "mudanza",
+                "express easy",
+                "dhl",
+                "courier",
+                "paquetería",
+                "paqueteria",
+                "fedex",
+                "ups"
+            ],
+            "account_code": "6.05.001.029",
+            "account_name": "Fletes Y Acarreos",
+            "account_id": 347
+        },
+        {
+            "keywords": [
+                "honorarios",
+                "consultoría",
+                "consultoria",
+                "asesoría",
+                "asesoria",
+                "profesional"
+            ],
+            "account_code": "6.01.001.025",
+            "account_name": "Honorarios Profesionales",
+            "account_id": 350
+        },
+        {
+            "keywords": [
+                "marchamo"
+            ],
+            "account_code": "6.02.001.009",
+            "account_name": "Marchamos y Polizas",
+            "account_id": 650
+        },
+        {
+            "keywords": [
+                "riteve",
+                "revisión técnica",
+                "revision tecnica",
+                "itv periodica",
+                "itv "
+            ],
+            "account_code": "6.02.001.006",
+            "account_name": "Riteve",
+            "account_id": 646
+        },
+        {
+            "keywords": [
+                "parqueo",
+                "peaje",
+                "estacionamiento"
+            ],
+            "account_code": "6.01.001.024",
+            "account_name": "Peajes Y Parqueos",
+            "account_id": 348
+        },
+        {
+            "keywords": [
+                "publicidad",
+                "facebook",
+                "meta ads",
+                "google ads",
+                "campaña",
+                "campana",
+                "instagram"
+            ],
+            "account_code": "6.02.001.021",
+            "account_name": "campañas publicitarias (pagos de facebook)",
+            "account_id": 829
+        },
+        {
+            "keywords": [
+                "vigilancia",
+                "seguridad privada",
+                "guardia",
+                "monitoreo cctv"
+            ],
+            "account_code": "6.01.001.021",
+            "account_name": "Vigilancia",
+            "account_id": 612
+        },
+        {
+            "keywords": [
+                "software",
+                "licencia",
+                "saas",
+                "odoo",
+                "suscripción",
+                "suscripcion"
+            ],
+            "account_code": "6.05.001.026",
+            "account_name": "Software",
+            "account_id": 638
+        },
+        {
+            "keywords": [
+                "agua potable",
+                "aya ",
+                "asada"
+            ],
+            "account_code": "6.05.001.008",
+            "account_name": "Agua",
+            "account_id": 323
+        },
+        {
+            "keywords": [
+                "comisión bancaria",
+                "comision bancaria",
+                "cargo bancario",
+                "mantenimiento cuenta"
+            ],
+            "account_code": "6.04.001.008",
+            "account_name": "Comisiones Bancarias",
+            "account_id": 662
+        },
+        {
+            "keywords": [
+                "inscripción",
+                "inscripcion",
+                "traspaso",
+                "timbre"
+            ],
+            "account_code": "6.02.001.007",
+            "account_name": "Timbres de Transpaso e Inscripcion",
+            "account_id": 647
+        },
+        {
+            "keywords": [
+                "alquiler vehículo",
+                "alquiler vehiculo",
+                "renta auto",
+                "renta vehículo"
+            ],
+            "account_code": "6.05.001.004",
+            "account_name": "Alquiler Vehículos",
+            "account_id": 320
+        },
+        {
+            "keywords": [
+                "encomienda",
+                "correos de costa rica",
+                "mensajería",
+                "mensajeria"
+            ],
+            "account_code": "6.05.001.028",
+            "account_name": "Encomiendas",
+            "account_id": 346
+        },
+        {
+            "keywords": [
+                "hospedaje",
+                "hotel",
+                "airbnb",
+                "habitación"
+            ],
+            "account_code": "6.02.001.017",
+            "account_name": "Hospedaje",
+            "account_id": 825
+        },
+        {
+            "keywords": [
+                "merchandising",
+                "botella",
+                "artículo promocional"
+            ],
+            "account_code": "6.02.001.019",
+            "account_name": "merchandising (camisas, botellas)",
+            "account_id": 827
+        },
+        {
+            "keywords": [
+                "lona",
+                "estructura",
+                "banner",
+                "rótulo"
+            ],
+            "account_code": "6.02.001.020",
+            "account_name": "material Publicitario (lonas Estructuras)",
+            "account_id": 828
+        },
+        {
+            "keywords": [
+                "evento",
+                "exhibición",
+                "exhibicion",
+                "stand",
+                "centro comercial"
+            ],
+            "account_code": "6.02.001.022",
+            "account_name": "Exhibiciones en centros comerciales",
+            "account_id": 887
+        },
+        {
+            "keywords": [
+                "cordon",
+                "enchufe",
+                "toma 50a",
+                "cable",
+                "conector",
+                "adaptador",
+                "material eléctrico",
+                "material electrico",
+                "[4294401039900] gypsum pb 1 1/4\" 5",
+                "[4294401039900] gypsum pb 1 1/2\" 5"
+            ],
+            "account_code": "6.05.001.023",
+            "account_name": "Suministros y Materiales de Planta",
+            "account_id": 337
+        },
+        {
+            "keywords": [
+                "cargador",
+                "kit cargador",
+                "wallbox",
+                "estación de carga",
+                "estacion de carga"
+            ],
+            "account_code": "6.05.001.025",
+            "account_name": "Mobiliario y Equipo de Planta",
+            "account_id": 339
+        },
+        {
+            "keywords": [
+                "cerradura",
+                "alcalina",
+                "pila",
+                "candado"
+            ],
+            "account_code": "6.05.001.021",
+            "account_name": "Suministros y Materiales de Oficina",
+            "account_id": 334
+        },
+        {
+            "keywords": [
+                "multa",
+                "recargo",
+                "mora meses anteriores",
+                "pago vencido"
+            ],
+            "account_code": "6.02.001.016",
+            "account_name": "Multas y recargos",
+            "account_id": 733
+        }
+    ],
+    "provider_rules": [
+        {
+            "_comment": "Si el proveedor indica leasing/financiera, asignar a intereses",
+            "provider_keywords": [
+                "total finco",
+                "leasing",
+                "financiera"
+            ],
+            "account_code": "6.04.001.010",
+            "account_name": "Intereses Sobre Prestamos",
+            "account_id": 664
+        },
+        {
+            "_comment": "CNFL = Compañía Nacional de Fuerza y Luz -> Electricidad",
+            "provider_keywords": [
+                "fuerza y luz",
+                "cnfl",
+                "coopelesca",
+                "ice "
+            ],
+            "account_code": "6.05.001.007",
+            "account_name": "Energía Eléctrica",
+            "account_id": 322
+        },
+        {
+            "_comment": "Carrocería y pintura -> Mantenimiento Vehículos",
+            "provider_keywords": [
+                "carroceria",
+                "carrocería",
+                "pintura la uruca"
+            ],
+            "account_code": "6.05.001.018",
+            "account_name": "Rep. y Mantenimiento Vehículos",
+            "account_id": 332
+        },
+        {
+            "_comment": "DHL / courier -> Fletes",
+            "provider_keywords": [
+                "dhl",
+                "fedex",
+                "ups courier"
+            ],
+            "account_code": "6.05.001.029",
+            "account_name": "Fletes Y Acarreos",
+            "account_id": 347
+        },
+        {
+            "_comment": "Ferretería -> Suministros de Planta por defecto",
+            "provider_keywords": [
+                "ferreteria",
+                "ferretería",
+                "epa"
+            ],
+            "account_code": "6.05.001.023",
+            "account_name": "Suministros y Materiales de Planta",
+            "account_id": 337
+        },
+        {
+            "_comment": "Restaurantes / Fast food -> Alimentación",
+            "provider_keywords": [
+                "alimentos exclusivos",
+                "burger king",
+                "bkcr",
+                "mcdonalds",
+                "mcdonald",
+                "subway",
+                "dunkin",
+                "taco bell",
+                "pizza hut",
+                "kfc"
+            ],
+            "account_code": "6.02.001.002",
+            "account_name": "Alimentación",
+            "account_id": 315
+        }
+    ]
+}

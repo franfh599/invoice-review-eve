@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo Invoice AI Review</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Premium background -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+    
+    <div class="app-container">
+        <header class="navbar">
+            <div class="logo">
+                <i class="ph-fill ph-robot"></i>
+                <span>Invoice<strong>AI</strong>Review</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-icon" title="Recargar datos" id="btn-refresh">
+                    <i class="ph ph-arrows-clockwise"></i>
+                </button>
+                <div class="env-badge">Production</div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <!-- View: Dashboard -->
+            <section id="view-dashboard" class="view active">
+                <div class="view-header">
+                    <div>
+                        <h2>Facturas</h2>
+                        <div class="dashboard-tabs">
+                            <button id="tab-pending" class="tab-btn active">🛠️ Pendientes</button>
+                            <button id="tab-approved" class="tab-btn">✅ Aprobadas</button>
+                        </div>
+                    </div>
+                    <div class="stats-overview" id="dashboard-stats">
+                        <div class="stat-box">
+                            <span class="stat-value" id="stat-total-bills">-</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Buscar por proveedor o referencia...">
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <div class="select-wrapper filter-select-wrapper">
+                            <select id="priority-filter" class="filter-select" title="Filtrar por prioridad">
+                                <option value="Todas">Prioridad: Todas</option>
+                                <option value="Alta">Prioridad: Alta</option>
+                                <option value="Media">Prioridad: Media</option>
+                                <option value="Baja">Prioridad: Baja</option>
+                            </select>
+                        </div>
+
+                        <div class="select-wrapper filter-select-wrapper sort-wrapper">
+                            <select id="sort-select" class="filter-select" title="Ordenar facturas">
+                                <option value="date-desc">Fecha: Recientes primero</option>
+                                <option value="date-asc">Fecha: Antiguas primero</option>
+                                <option value="amount-desc">Monto: Mayor a menor</option>
+                                <option value="amount-asc">Monto: Menor a mayor</option>
+                                <option value="provider-asc">Proveedor: A - Z</option>
+                                <option value="priority-desc">Prioridad</option>
+                            </select>
+                        </div>
+                        
+                        <div class="view-toggles">
+                            <button class="btn-icon active" id="btn-view-grid" title="Vista Cuadrícula">
+                                <i class="ph ph-grid-four"></i>
+                            </button>
+                            <button class="btn-icon" id="btn-view-list" title="Vista Lista">
+                                <i class="ph ph-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading-state" id="dashboard-loading">
+                    <div class="spinner"></div>
+                    <p>Cargando facturas desde Odoo...</p>
+                </div>
+
+                <div class="bills-grid hidden" id="bills-grid">
+                    <!-- Cards rendered via JS -->
+                </div>
+            </section>
+
+            <!-- View: Bill Detail -->
+            <section id="view-detail" class="view">
+                <div class="view-header detail-header">
+                    <div class="back-nav">
+                        <button class="btn-icon" id="btn-back" title="Volver al listado">
+                            <i class="ph ph-arrow-left"></i>
+                        </button>
+                        <div class="header-titles">
+                            <h2 id="detail-partner">Proveedor</h2>
+                            <p class="subtitle" id="detail-ref">Ref: - | Fecha: -</p>
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <div class="bill-total" id="detail-total">₡0.00</div>
+                        <button class="btn-success" id="btn-approve-all" title="Guardar todos los cambios de todas las líneas">
+                            <i class="ph ph-floppy-disk"></i> Guardar Todos los Cambios
+                        </button>
+                    </div>
+                </div>
+
+                <div class="loading-state" id="detail-loading">
+                    <div class="spinner"></div>
+                    <p>Analizando líneas de factura...</p>
+                </div>
+
+                <div class="lines-container hidden" id="lines-container">
+                    <table class="lines-table">
+                        <thead>
+                            <tr>
+                                <th class="col-status">Estado</th>
+                                <th class="col-desc">Descripción</th>
+                                <th class="col-amount">Monto</th>
+                                <th class="col-account">Cuenta Contable</th>
+                                <th class="col-analytic-vin">Analítica (Vehículo/VIN)</th>
+                                <th class="col-analytic-expense">Analítica (Tipo Gasto)</th>
+                                <th class="col-action">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lines-body">
+                            <!-- Rows rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal: Create Analytic Account -->
+    <div id="modal-analytic" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="ph ph-chart-pie-slice"></i> Nueva Cuenta Analítica</h3>
+                <button class="btn-close-modal" id="btn-close-analytic" title="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="new-analytic-name">Nombre de la Cuenta</label>
+                    <input type="text" id="new-analytic-name" placeholder="Ej: Proyecto Solar X" class="modal-input">
+                </div>
+                <div class="form-group">
+                    <label for="new-analytic-plan">Plan Analítico</label>
+                    <select id="new-analytic-plan" class="modal-select" title="Seleccionar Plan Analítico">
+                        <!-- Plans loaded via JS -->
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btn-cancel-analytic">Cancelar</button>
+                <button id="btn-save-analytic" class="btn-primary">Crear en Odoo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Create Account -->
+    <div id="modal-account" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="ph ph-book-open"></i> Nueva Cuenta Contable</h3>
+                <button class="btn-close-modal" id="btn-close-account" title="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="new-account-code">Código</label>
+                    <input type="text" id="new-account-code" placeholder="Ej: 6.05.001.030" class="modal-input">
+                </div>
+                <div class="form-group">
+                    <label for="new-account-name">Nombre</label>
+                    <input type="text" id="new-account-name" placeholder="Ej: Gastos Varios" class="modal-input">
+                </div>
+                <div class="form-group">
+                    <label for="new-account-type">Tipo de Cuenta</label>
+                    <select id="new-account-type" class="modal-select" title="Tipo de cuenta contable">
+                        <option value="expense">Gastos</option>
+                        <option value="expense_direct_cost">Costo Directo</option>
+                        <option value="expense_depreciation">Depreciación</option>
+                        <option value="asset_current">Activo Corriente</option>
+                        <option value="asset_fixed">Activo Fijo</option>
+                        <option value="asset_non_current">Activo No Corriente</option>
+                        <option value="liability_current">Pasivo Corriente</option>
+                        <option value="liability_non_current">Pasivo No Corriente</option>
+                        <option value="income">Ingresos</option>
+                        <option value="income_other">Otros Ingresos</option>
+                        <option value="equity">Capital</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btn-cancel-account">Cancelar</button>
+                <button id="btn-save-account" class="btn-primary">Crear en Odoo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="app.js?v=13.1"></script>
+</body>
+</html>
